@@ -1,0 +1,58 @@
+import {
+  faMoneyBillWave,
+  faBriefcase,
+  faGift,
+  faChartLine,
+  faHandHoldingDollar,
+  faPiggyBank,
+  faHouse,
+  faGasPump,
+  faShieldHalved,
+  faVideo,
+  faGamepad,
+  faFileLines,
+  faBagShopping,
+  faPlane,
+  faScrewdriverWrench,
+  faBolt,
+  faCartShopping,
+  faCar,
+  faWallet,
+  faArrowUp,
+  faArrowDown,
+  faTag,
+  faUtensils,
+  faMobileScreen,
+} from "@fortawesome/free-solid-svg-icons";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+
+export const ICONS: Record<string, IconDefinition> = {
+  faMoneyBillWave,
+  faBriefcase,
+  faGift,
+  faChartLine,
+  faHandHoldingDollar,
+  faPiggyBank,
+  faHouse,
+  faGasPump,
+  faShieldHalved,
+  faVideo,
+  faGamepad,
+  faFileLines,
+  faBagShopping,
+  faPlane,
+  faScrewdriverWrench,
+  faBolt,
+  faCartShopping,
+  faCar,
+  faWallet,
+  faArrowUp,
+  faArrowDown,
+  faTag,
+  faUtensils,
+  faMobileScreen,
+};
+
+export function getIcon(key: string): IconDefinition {
+  return ICONS[key] ?? faTag;
+}
