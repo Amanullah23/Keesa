@@ -1,6 +1,5 @@
 "use client";
-
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -16,7 +15,7 @@ import { formatCurrency } from "@/lib/format";
 import { createClient } from "@/lib/supabase/client";
 import { Expense } from "@/lib/types";
 
-export default function TransactionsClient() {
+function TransactionsInner() {
   const searchParams = useSearchParams();
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
   const [expenses, setExpenses] = useState<Expense[]>([]);
@@ -180,5 +179,13 @@ export default function TransactionsClient() {
         onSaved={load}
       />
     </div>
+  );
+}
+
+export default function TransactionsClient() {
+  return (
+    <Suspense fallback={null}>
+      <TransactionsInner />
+    </Suspense>
   );
 }
