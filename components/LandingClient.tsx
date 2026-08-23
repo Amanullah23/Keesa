@@ -11,7 +11,10 @@ import {
   faMoon,
   faChartLine,
   faArrowRight,
+  faDownload,
 } from "@fortawesome/free-solid-svg-icons";
+import { faAndroid, faApple } from "@fortawesome/free-brands-svg-icons";
+import SiteFooter from "@/components/SiteFooter";
 
 const FEATURES = [
   {
@@ -146,6 +149,67 @@ export default function LandingClient() {
         </div>
       </section>
 
+      {/* app download */}
+      <section className="max-w-3xl mx-auto px-6 pb-20">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+          className="text-center mb-6"
+        >
+          <h2 className="font-display text-xl font-bold mb-1.5">Get the App</h2>
+          <p className="text-sm text-ink-500 dark:text-dark-textMuted">
+            Take Keesa with you — Android is ready now, iOS is on the way.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4, delay: 0.05 }}
+          className="bg-white dark:bg-dark-surface rounded-xl3 shadow-soft overflow-hidden grid grid-cols-1 sm:grid-cols-2"
+        >
+          {/* Android — live */}
+          <a
+            href="/downloads/keesa.apk"
+            download
+            className="group flex flex-col items-center text-center gap-3 p-8 hover:bg-cream-100 dark:hover:bg-dark-surfaceAlt transition-colors sm:border-r border-b sm:border-b-0 border-cream-200 dark:border-dark-border"
+          >
+            <span className="w-14 h-14 rounded-2xl bg-mint-500/10 flex items-center justify-center text-mint-500">
+              <FontAwesomeIcon icon={faAndroid} className="text-2xl" />
+            </span>
+            <div>
+              <p className="font-display text-base font-bold">Android</p>
+              <p className="text-xs text-ink-300 dark:text-dark-textFaint mt-0.5">
+                Direct APK download
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-2 bg-gold-500 group-hover:bg-gold-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors mt-1">
+              <FontAwesomeIcon icon={faDownload} className="text-xs" />
+              Download APK
+            </span>
+          </a>
+
+          {/* iOS — coming soon */}
+          <div className="flex flex-col items-center text-center gap-3 p-8 opacity-60">
+            <span className="w-14 h-14 rounded-2xl bg-ink-300/10 flex items-center justify-center text-ink-300 dark:text-dark-textFaint">
+              <FontAwesomeIcon icon={faApple} className="text-2xl" />
+            </span>
+            <div>
+              <p className="font-display text-base font-bold">iOS</p>
+              <p className="text-xs text-ink-300 dark:text-dark-textFaint mt-0.5">
+                For iPhone &amp; iPad
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-2 bg-cream-200 dark:bg-dark-surfaceAlt text-ink-300 dark:text-dark-textFaint text-sm font-semibold px-5 py-2.5 rounded-xl cursor-not-allowed mt-1">
+              Coming Soon
+            </span>
+          </div>
+        </motion.div>
+      </section>
+
       {/* dark mode callout */}
       <section className="max-w-3xl mx-auto px-6 pb-20 text-center">
         <motion.div
@@ -160,9 +224,7 @@ export default function LandingClient() {
         </motion.div>
       </section>
 
-      <footer className="max-w-5xl mx-auto px-6 py-8 text-center text-xs text-ink-300 dark:text-dark-textFaint border-t border-cream-200 dark:border-dark-border">
-        Keesa Expense Manager
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

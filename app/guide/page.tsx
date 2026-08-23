@@ -1,10 +1,7 @@
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faSackDollar,
-  faDownload,
-  faArrowLeft,
-} from "@fortawesome/free-solid-svg-icons";
+import { faSackDollar, faArrowLeft } from "@fortawesome/free-solid-svg-icons";
+import SiteFooter from "@/components/SiteFooter";
 
 const SECTIONS = [
   { id: "welcome", label: "Welcome to Keesa" },
@@ -489,9 +486,7 @@ export default function GuidePage() {
         </div>
       </div>
 
-      <footer className="max-w-4xl mx-auto px-6 py-8 text-center text-xs text-ink-300 dark:text-dark-textFaint border-t border-cream-200 dark:border-dark-border">
-        Keesa Expense Manager
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
