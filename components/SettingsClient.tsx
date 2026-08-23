@@ -9,6 +9,7 @@ import {
   faEnvelope,
   faCheck,
   faRightFromBracket,
+  faBook,
   faKey,
   faCamera,
 } from "@fortawesome/free-solid-svg-icons";
@@ -286,6 +287,15 @@ export default function SettingsClient({
             </motion.button>
           </form>
         </motion.div>
+        <a
+          href="/guide"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 bg-white dark:bg-dark-surface text-ink-700 dark:text-cream-200 text-sm font-semibold py-3 px-4 rounded-xl shadow-soft mb-4"
+        >
+          <FontAwesomeIcon icon={faBook} className="text-gold-500" />
+          Help &amp; User Guide
+        </a>
 
         <motion.button
           whileHover={{ scale: 1.01 }}

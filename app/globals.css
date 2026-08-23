@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+}
 * {
   scrollbar-width: thin;
   scrollbar-color: #e8dec8 transparent;

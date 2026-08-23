@@ -51,12 +51,20 @@ export default function LandingClient() {
           </div>
           <span className="font-display text-lg font-bold">Keesa</span>
         </div>
-        <Link
-          href="/login"
-          className="text-sm font-semibold text-ink-700 dark:text-cream-200 hover:text-gold-600 transition-colors"
-        >
-          Log In
-        </Link>
+        <div className="flex items-center gap-5">
+          <Link
+            href="/guide"
+            className="text-sm font-semibold text-ink-700 dark:text-cream-200 hover:text-gold-600 transition-colors"
+          >
+            User Guide
+          </Link>
+          <Link
+            href="/login"
+            className="text-sm font-semibold text-ink-700 dark:text-cream-200 hover:text-gold-600 transition-colors"
+          >
+            Log In
+          </Link>
+        </div>
       </header>
 
       {/* hero */}
